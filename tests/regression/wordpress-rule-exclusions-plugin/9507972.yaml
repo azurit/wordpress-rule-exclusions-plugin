@@ -17,10 +17,10 @@ tests:
             Content-Type: application/json
           port: 80
           method: POST
+          version: HTTP/1.1
           uri: /configure_reflection
           data: |-
-            { "endpoints": [{"method": "GET", "url": "/get/wp-admin/plugin-install.php"}], "body": "plugins extend and expand the functionality of wordpress" }
-          version: HTTP/1.1
+            { "endpoints": [{"method": "GET", "url": "/wp-admin/plugin-install.php"}], "body": "plugins extend and expand the functionality of wordpress" }
 
       - input:
           dest_addr: 127.0.0.1
@@ -31,7 +31,7 @@ tests:
           port: 80
           method: GET
           version: "HTTP/1.1"
-          uri: /get/wp-admin/plugin-install.php
+          uri: /wp-admin/plugin-install.php
         output:
           log:
             no_expect_ids: [953101]
@@ -45,8 +45,8 @@ tests:
             Content-Type: application/json
           port: 80
           method: PUT
-          uri: /reset
           version: HTTP/1.1
+          uri: /reset
 
   - test_id: 2
     desc: Disable 953101 for response body "plugins extend and expand the functionality of wordpress"
@@ -61,10 +61,10 @@ tests:
             Content-Type: application/json
           port: 80
           method: POST
+          version: HTTP/1.1
           uri: /configure_reflection
           data: |-
-            { "endpoints": [{"method": "GET", "url": "/get/wp-admin/plugins.php"}], "body": "plugins extend and expand the functionality of wordpress" }
-          version: HTTP/1.1
+            { "endpoints": [{"method": "GET", "url": "/wp-admin/plugins.php"}], "body": "plugins extend and expand the functionality of wordpress" }
 
       - input:
           dest_addr: 127.0.0.1
@@ -75,7 +75,7 @@ tests:
           port: 80
           method: GET
           version: "HTTP/1.1"
-          uri: /get/wp-admin/plugins.php
+          uri: /wp-admin/plugins.php
         output:
           log:
             no_expect_ids: [953101]
@@ -89,8 +89,8 @@ tests:
             Content-Type: application/json
           port: 80
           method: PUT
-          uri: /reset
           version: HTTP/1.1
+          uri: /reset
 
   - test_id: 3
     desc: Disable 953100
@@ -105,10 +105,10 @@ tests:
             Content-Type: application/json
           port: 80
           method: POST
+          version: HTTP/1.1
           uri: /configure_reflection
           data: |-
-            { "endpoints": [{"method": "GET", "url": "/get/wp-admin/plugin-install.php"}], "body": "Fixed: Call to a member function get_meta() on null error on WooCommerce order received page" }
-          version: HTTP/1.1
+            { "endpoints": [{"method": "GET", "url": "/wp-admin/plugin-install.php"}], "body": "Fixed: Call to a member function get_meta() on null error on WooCommerce order received page" }
 
       - input:
           dest_addr: 127.0.0.1
@@ -133,8 +133,8 @@ tests:
             Content-Type: application/json
           port: 80
           method: PUT
-          uri: /reset
           version: HTTP/1.1
+          uri: /reset
 
   - test_id: 4
     desc: Disable 951240
@@ -149,10 +149,10 @@ tests:
             Content-Type: application/json
           port: 80
           method: POST
+          version: HTTP/1.1
           uri: /configure_reflection
           data: |-
-            { "endpoints": [{"method": "GET", "url": "/get/wp-admin/plugin-install.php"}], "body": "warnings</p>\x0a<p>=1.9=<br />\x0a* [Added] Donation link because I&#8217;m poor<br />\x0a* [Removed] errors and deprecating warnings</p>\x0a<p>=1.8.1=<br />\x0a* [Updated] Renamed function from ‚my_profile_update‘ to ‚apg_profile_update‘" }
-          version: HTTP/1.1
+            { "endpoints": [{"method": "GET", "url": "/wp-admin/plugin-install.php"}], "body": "warnings</p>\x0a<p>=1.9=<br />\x0a* [Added] Donation link because I&#8217;m poor<br />\x0a* [Removed] errors and deprecating warnings</p>\x0a<p>=1.8.1=<br />\x0a* [Updated] Renamed function from ‚my_profile_update‘ to ‚apg_profile_update‘" }
 
       - input:
           dest_addr: 127.0.0.1
@@ -163,7 +163,7 @@ tests:
           port: 80
           method: GET
           version: "HTTP/1.1"
-          uri: /get/wp-admin/plugin-install.php
+          uri: /wp-admin/plugin-install.php
         output:
           log:
             no_expect_ids: [951240]
@@ -177,5 +177,49 @@ tests:
             Content-Type: application/json
           port: 80
           method: PUT
-          uri: /reset
           version: HTTP/1.1
+          uri: /reset
+
+  - test_id: 5
+    desc: Disable 956100
+    stages:
+
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Content-Type: application/json
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /configure_reflection
+          data: |-
+            { "endpoints": [{"method": "GET", "url": "/wp-admin/plugin-install.php"}], "body": "[FEATURE]</strong> Added support for Spanish (Chile) and Ukrainian languages</li>\n<li>to update translation files</li>\n<li>to fix PHP Fatal error: Uncaught TypeError: method_exists(): Argument #1 ($object_or_class) must be of type object|string, array given in cdn.php:383</li>\n<li><strong>" }
+
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: GET
+          version: "HTTP/1.1"
+          uri: /wp-admin/plugin-install.php
+        output:
+          log:
+            no_expect_ids: [956100]
+
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Content-Type: application/json
+          port: 80
+          method: PUT
+          version: HTTP/1.1
+          uri: /reset
