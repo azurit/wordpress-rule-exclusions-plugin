@@ -1,6 +1,6 @@
 ---
 meta:
-  author: "Esad Cetiner"
+  author: "Esad Cetiner, azurit"
   description: "wp-admin: Loading styles/scripts"
 rule_id: 9507900
 tests:
@@ -202,3 +202,17 @@ tests:
               - 942430
               - 942431
               - 942432
+  - test_id: 9
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: GET
+          version: "HTTP/1.1"
+          uri: /wp-admin/load-styles.php?c=0&dir=ltr&load%5Bchunk_0%5D=dashicons,admin-bar,wp-theme,wp-components,wp-widgets,wp-preferences,wp-block-editor,wp-reusable-blocks,wp-patterns,wp-media-uti&load%5Bchunk_1%5D=ls,wp-editor,wp-base-styles,common,forms,wp-reset-editor-styles,wp-block-library,wp-block-editor-content,wp-editor-classic-layou&load%5Bchunk_2%5D=t-styles,wp-edit-blocks,wp-edit-widgets,wp-format-library,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav&load%5Bchunk_3%5D=-menus,wp-pointer,widgets,site-icon,l10n,wp-tooltip,buttons,wp-auth-check,classic-theme-styles,wp-commands,wp-jquery-ui-dialog,w&load%5Bchunk_4%5D=p-color-picker,media-views&ver=7.1.5
+          log:
+            no_expect_ids: [932250]
