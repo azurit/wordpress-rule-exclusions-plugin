@@ -285,3 +285,19 @@ tests:
               - 942431
               - 942432
               - 942450
+  - test_id: 12
+    desc: FP while opening upload page
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: GET
+          version: "HTTP/1.1"
+          uri: /wp-admin/upload.php?mode=list&attachment-filter=&m=201811&filter_action=Filtrova%C5%A5&s=&_wpnonce=7563724e2a&_wp_http_referer=%2Fwp-admin%2Fupload.php%3Fmode%3Dlist%26attachment-filter%26m%3D201803%26filter_action%3DFiltrova%25C5%25A5%26s%26action%3D-1%26paged%3D1%26action2%3D-1%26affected%26_ajax_nonce%3Dab4262dad4%26ps&action=-1&paged=1&action2=-1&affected=&_ajax_nonce=ab4262dad4&ps= 
+        output:
+          log:
+            no_expect_ids: [932340]
